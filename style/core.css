@@ -1856,3 +1856,11 @@ img, svg
     border-color: white;
     border-style: solid;
 }
+
+.desktop-only
+{
+    @media (width <= 1300px)
+    {
+       display: none;
+    }
+}
