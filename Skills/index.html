@@ -214,102 +214,6 @@
                         </div>
                         
                     </div>
-                    
-                    <div class="skills-subcontainer">
-                        <h2>Examples of systems I made</h2>
-                        <p class="skills-subcontainer-small"><i>For more details on the projects check the <a class="link-basic" href="/Projects/UnrealEngine"><i>projects</i></a> page.</i></p>
-                        
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Multiplayer interaction system</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p class="title">> Focus system</p>
-                                <p>   - If a player looks a usable item and is close enough they will see an interactive UI.</p>
-                                <p>   - The UI displays the required action (press, hold) as well as the key (dynamicly fetched from the player input settings).</p>
-                                <p>   - The UI is different depending on external data (if required).</p>
-
-                                <p class="title">> Use system</p>
-                                <p>   - Use with various input types supported (single tap and hold).</p>
-                                
-                                <p class="title">> Carry system</p>
-                                <p>   - Pick up item from source.</p>
-                                <p>   - Move around with item.</p>
-                                <p>   - Place item to target (with customizable rules).</p>
-                                <p>   - Update Instance Static Mesh Component meshes on new count.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Multiplayer inventory and equipment system with items</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p class="title">> Inventory system</p>
-                                <p>   - Each inventory component is initialized using a Primary Data Asset. This asset defines the max slot amount and what items are added by default.</p>
-                                <p>   - Each inventory component owned a GameplayTag Container, allowing custom behaviors depending on possessed items and more</p>
-                                <p>   - Many features such as Add (and Pickup), Remove (and Drop), Move, Swap, Rearrange if slot/inventory full.</p>
-                                <p>   - Using Fast Array serialization the inventory data is correctly replicated between all clients and to the local player UI.</p>
-                                <p>   - Hotbar system, the player can freely assign any equipable item that they own to the hotbar. The player can scroll to select the item they want and use it.</p>
-    
-                                <p class="title">> Equipment system</p>
-                                <p>   - Predefined equipment slots (head, body, ...)</p>
-                                <p>   - Many features such as Add (and Pickup), Remove (and Drop), Move, Swap with slot type filtering.</p>
-                                <p>   - Depending on equipped/unequipped equipment items various Gameplay Effects are added/removed to the owning player.</p>
-                                
-                                <p class="title">> Item system</p>
-                                <p>   - The items are shared between the inventory system, equipment system and other systems.</p>
-                                <p>   - For the items definition, I used Data Assets to be able to easily async load them at runtime</p>
-                                <p>   - For the items behaviors at runtime, I used instanced structs with Gameplay Abilities and Gameplay Effects (On Use, On Hold, On Equipped, ...)</p>
-                            </div>
-                        </div>
-
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Multiplayer building system</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p>- The construction menu and further interactions (select, placement, cancel, ...) all come from a usable item (see inventory system).</p>
-                                <p>- Actions: Select building, preview placement, pre-place, confirm/cancel pre-placement. Those actions are replicated if the other players are close enough.</p>
-                                <p>- Other options such as snapping to surface or other pre-placed/placed buildings.</p>
-                            </div>
-                        </div>
-
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Multiplayer machine system</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p>- Machine system inspired by Satisfactory.</p>
-                                <p>- Source machines: burners (burns fuel to make electricity).</p>
-                                <p>- Target machines: constructors (consumes electricity to craft selected item receipt).</p>
-                                <p>- Electric poles and cables (to connect machines).</p>
-                                <p>- Each machine can hold 1 to 2 inventories (input and output). The player can interact with the machine to set its behavior/use the inventories.</p>
-                            </div>
-                        </div>
-
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Miscs systems</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p class="title">> Multiplayer endless runner:</p>
-                                <p>   Dynamicly spawn level instances while the players are running forward.</p>
-                                <p class="title">> Multiplayer world time system:</p>
-                                <p>   Server authority time with client prediction. Various actors and other systems would bind to it to trigger various events at specific days, hours or minutes count.</p>
-                                <p class="title">> Multiplayer routine system:</p>
-                                <p>   Inspired from The Escapist, the routine system is a list of tasks assigned to all prisoners, each task has a time frame to complete it and a optional location to go to. Some special routines such as the job one required extra actions to compelte it.</p>
-                                <p class="title">> Multiplayer job system:</p>
-                                <p>   Inspired from The Escapist, the job system allows custom job types, coupled with interactions. For example: "Carry those 3 boxes from here to there".</p>
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
             </div>
         </div>
@@ -401,52 +305,6 @@
                         </div>
                         
                     </div>
-                    <div class="skills-subcontainer">
-                        <h2>Examples of systems I made</h2>
-                        <p class="skills-subcontainer-small"><i>For more details on the projects check the <a class="link-basic" href="/Projects/Unity"><i>projects</i></a> page.</i></p>
-
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Procedural level generation</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p>- For a solo school project I chosed to make an Endless Runner in less than 3 months.</p>
-                                <p>- I made a CSV Reader to convert <a class="link-basic" href="https://docs.google.com/spreadsheets/d/1Km92vGee23Bw9NUooPjLF2fPezFmim9prriUAJhA5Ac/edit?usp=sharing" target="blank_">my google sheet</a> values into weighted lists. Those lists were used at runtime by the level generator to determine what elements to spawn, at what distance, interval, height, etc</p>
-                                <p>- This runtime level generator also handled background elements.</p>
-                                <p>- To properly debug the generation, I used in various way Unity's Gizmo draw methods.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Complex input action system with root "motion" animations</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p>- This was also for the Endless Runner project. Since I was limited to the space bar, the goal was that depending on the player and level context, specific actions would occure when pressing/holding/releasing the space bar.</p>
-                                <p>- So instead of having X default actions (go left, go right, jump, slide) that can be done anytime, I wanted to only allow jumping and sliding, and the other actions would only be available at specific distances to the trap.</p>
-                                <p>- Since the player is constantly going forward, all the actions (Jumping, Sliding, Go Left, Go Right, Boost climing, Boost zipline, Vault) are using root "motion" animations, this means that the animation play rate and placement would be determined at runtime depending on the player position.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="skills-subcontainer-entry">
-                            <a class="skills-subcontainer-title" onclick="OnSkillsDetailsClick(this, event)">
-                                <span class="skills-subcontainer-title-title">Data driven AI system.</span>
-                                <span class="skills-subcontainer-title-button"><img src="/data/icons/ggle_unfold.svg" alt="Unfold"></span>
-                            </a>
-                            <div class="skills-subcontainer-details">
-                                <p>- For a brawler (combat) school project, we needed various states for our AIs, and most of those states were determined by data, such as the cooldows, recovery time, etc (<a class="link-basic" href="https://imgur.com/a/29vJiIi" target="_blank">See here</a>)</p>
-                                <p>- Our AIs had 4 main states: </p>
-                                <p>   - Idle: The AI doesn't do anything (Before the AI would move around randomly before the player goes inside the arena, but because of our design choices we removed that))</p>
-                                <p>   - Attacking: The AI would track the player while they are in the arena (using AI Nav Agent), once the player close anough it charges its attack and does a specific amoutn of damage if the player is in the damage zone (Each AI had a different damage shape).</p>
-                                <p>   - Recovering: After the attack sequence, the AI recovers for a specific amount of time. If nothing happens to the AI, it will eventually go back in attack mode.</p>
-                                <p>   - Pushed: If the AI is attacked by the player and hit, it's "pushed", meaning the AI would play an animation and fall on the ground, making it vulnerable. If an AI is pushed on another (that isn't pushed) it will push it, creating a chain reaction.</p>
-                                <p>- All of those states are debuggable with a UI canvas and reflected with visual and sounds effect (player feedbacks).</p>
-                            </div>
-                        </div>
-                        
-                    </div>
                 </div>
             </div>
         </div>
@@ -495,12 +353,6 @@
                             </div>
                         </div>
 
-                    </div>
-                    <div class="skills-subcontainer">
-                        <h2>Projects</h2>
-
-                        <p style="color: #e1e1e1;">For examples check the <a class="link-basic" href="/Projects/Other">projects</a> page.</p>
-                        
                     </div>
                 </div>
             </div>
