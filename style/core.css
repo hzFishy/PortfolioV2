@@ -1330,7 +1330,7 @@ img, svg
 .project-container#ThisPortfolio
 {
     background-position: 0 0, 50% 20%;
-    background-image: linear-gradient(var(--hz-projects-background-trans-container), var(--hz-projects-background-trans-container)), url("https://hzfishy.fr/data/img/Logo4000_low.jpg");
+    background-image: linear-gradient(var(--hz-projects-background-trans-container), var(--hz-projects-background-trans-container)), url("https://hzfishy.fr/data/img/Logo4000_low.png");
 }
 
 .project-container#CraftViewer
