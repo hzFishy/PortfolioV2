@@ -1859,7 +1859,7 @@ img, svg
 
 .desktop-only
 {
-    @media (width <= 1300px)
+    @media (width <= 1000px)
     {
        display: none;
     }
