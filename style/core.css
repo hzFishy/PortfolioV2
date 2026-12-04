@@ -1029,11 +1029,19 @@ img, svg
 
 .generic-button:after
 {
+    @media (width <= 800px)
+    {
+        display: none;
+    }
     content: " <<";
 }
 
 .generic-button:before
 {
+    @media (width <= 800px)
+    {
+        display: none;
+    }
     content: " >> ";
 }
 
@@ -1101,10 +1109,10 @@ img, svg
 {
     display: flex;
     flex-direction: column;
-    
+    /*
     margin-left: 20px;
     margin-right: 20px;
-
+    */
     @media (width > 1300px)
     {
         margin-bottom: 10px;
@@ -1392,7 +1400,7 @@ img, svg
 
     max-width: 1200px;
     border-style: dashed;
-    border-radius: 20px;
+    /*border-radius: 20px;*/
     border-width: 2px;
     border-color: #9e9e9e;
     box-shadow: 0px 2px 5px 5px rgba(158, 158, 158, 0.2);
@@ -1478,10 +1486,9 @@ img, svg
     border-radius: 10px;
     border-color: rgba(255, 255, 255, 0.2);
     border-width: 4px;
-    border-style: double;
-
-    padding-top: 15px;
-    padding-bottom: 15px;
+    border-style: dashed;
+    
+    padding: 15px;
     margin-top: 25px;
     margin-left: 20px;
     margin-right: 20px;
@@ -1618,12 +1625,12 @@ img, svg
 
 .project-container-content-more
 {
-    background-color: var(--hz-projects-background-trans-single-low);
+    /*background-color: var(--hz-projects-background-trans-single-low);*/
     border-radius: 10px;
     border-color: rgba(255, 255, 255, 0.2);
     border-width: 4px;
-    border-style: double;
-
+    border-style: dotted;
+    
     margin-top: 25px;
     padding-top: 15px;
     padding-bottom: 15px;
